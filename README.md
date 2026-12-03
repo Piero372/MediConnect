@@ -138,8 +138,8 @@ Crear el archivo `.env` a partir de `.env.example` y completar las credenciales 
 Generar Prisma y aplicar las migraciones:
 
 ```bash
-npx prisma generate
-npx prisma migrate deploy
+npx prisma generate --config prisma7.config.ts
+npx prisma migrate deploy --config prisma7.config.ts
 ```
 
 Iniciar el servidor:
