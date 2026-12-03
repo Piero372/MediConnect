@@ -1,0 +1,7 @@
+## main...origin/main
+?? docs/dossier/evidencias/
+11c448d docs: actualizar dossier y PGCCC a revision 1.2
+bba4673 docs: actualizar dossier tecnico y PGCCC a revision 1.1
+92855ad docs: incorporar dossier tecnico y PGCCC
+f76d482 docs: corregir instrucciones de Prisma
+0b5792e docs: agregar README y configuracion de entorno
