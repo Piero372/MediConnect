@@ -1,0 +1,589 @@
+
+/* =====================================
+   MEDICONNECT - PANEL DEL MEDICO
+===================================== */
+
+.doctor-layout {
+    min-height: 100vh;
+    display: flex;
+    background: #f4f7fb;
+    color: #203047;
+    font-family: inherit;
+}
+
+/* SIDEBAR */
+
+.doctor-sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background: #102b46;
+    color: white;
+    padding: 27px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.doctor-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 21px;
+    padding: 5px 10px 32px;
+}
+
+.doctor-brand span {
+    background: #13a887;
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.doctor-profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 9px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.doctor-profile-mini strong,
+.doctor-profile-mini span {
+    display: block;
+}
+
+.doctor-profile-mini strong {
+    font-size: 13px;
+}
+
+.doctor-profile-mini span {
+    color: #a7b9cc;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.doctor-avatar {
+    width: 43px;
+    height: 43px;
+    background: #d8f3eb;
+    color: #087d65;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.doctor-navigation {
+    margin-top: 35px;
+}
+
+.doctor-nav-title {
+    color: #91a7bb;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin: 0 10px 15px;
+}
+
+.doctor-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    color: #c5d3df;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.doctor-nav-link span {
+    font-size: 19px;
+}
+
+.doctor-nav-link:hover,
+.doctor-nav-link.active {
+    background: #1d4262;
+    color: white;
+}
+
+.doctor-nav-link.active {
+    border-left: 3px solid #20c39a;
+}
+
+.doctor-sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.doctor-sidebar-footer button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,.09);
+    color: white;
+    cursor: pointer;
+    text-align: left;
+}
+
+.doctor-sidebar-footer button:hover {
+    background: rgba(255,255,255,.17);
+}
+
+/* CONTENIDO */
+
+.doctor-main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.doctor-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.doctor-breadcrumb {
+    color: #8a9aab;
+    font-size: 12px;
+}
+
+.doctor-topbar h1 {
+    font-size: 25px;
+    margin-top: 7px;
+}
+
+.doctor-refresh {
+    border: 1px solid #dce5ed;
+    background: white;
+    padding: 11px 17px;
+    border-radius: 8px;
+    color: #31465d;
+    cursor: pointer;
+}
+
+.doctor-refresh:hover {
+    background: #edf5f9;
+}
+
+/* BIENVENIDA */
+
+.doctor-welcome {
+    min-height: 180px;
+    background: linear-gradient(110deg, #087e82, #126d93);
+    border-radius: 15px;
+    padding: 30px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.doctor-welcome > div:first-child {
+    max-width: 600px;
+}
+
+.doctor-welcome span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    opacity: .8;
+    font-weight: 700;
+}
+
+.doctor-welcome h2 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.doctor-welcome p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e3f4f5;
+}
+
+.doctor-welcome-icon {
+    font-size: 90px;
+    opacity: .2;
+    padding-right: 25px;
+}
+
+/* ESTADISTICAS */
+
+.doctor-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.doctor-stat-card {
+    background: white;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    padding: 21px;
+    box-shadow: 0 3px 12px rgba(25,50,75,.025);
+}
+
+.doctor-stat-card span,
+.doctor-stat-card small {
+    display: block;
+}
+
+.doctor-stat-card span {
+    color: #75869a;
+    font-size: 13px;
+}
+
+.doctor-stat-card strong {
+    display: block;
+    color: #153650;
+    font-size: 31px;
+    margin: 10px 0 5px;
+}
+
+.doctor-stat-card small {
+    color: #9ba9b8;
+    font-size: 11px;
+}
+
+/* TARJETAS DE CONTENIDO */
+
+.doctor-content-card {
+    background: white;
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 23px;
+    box-shadow: 0 3px 12px rgba(25,50,75,.025);
+}
+
+.doctor-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.doctor-section-heading h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.doctor-section-heading p {
+    color: #8a9aab;
+    font-size: 12px;
+}
+
+.doctor-total-badge {
+    background: #e7f5f2;
+    color: #087d65;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* TABLA */
+
+.doctor-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.doctor-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+.doctor-table th {
+    background: #f6f8fb;
+    color: #8292a4;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 15px 12px;
+}
+
+.doctor-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #edf1f5;
+    color: #536579;
+    font-size: 12px;
+}
+
+.doctor-patient {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.patient-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e5f1fb;
+    color: #176c9b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.doctor-patient strong,
+.doctor-patient span {
+    display: block;
+}
+
+.doctor-patient strong {
+    color: #263e55;
+    font-size: 12px;
+}
+
+.doctor-patient span {
+    color: #98a6b5;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* ESTADOS */
+
+.doctor-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-confirmed {
+    background: #e4f6ec;
+    color: #16844b;
+}
+
+.status-pending {
+    background: #fff3d9;
+    color: #a66c00;
+}
+
+.status-completed {
+    background: #e6efff;
+    color: #2862ae;
+}
+
+.status-cancelled {
+    background: #ffeded;
+    color: #c0392b;
+}
+
+.status-no_show {
+    background: #f0eafa;
+    color: #7952a5;
+}
+
+/* PACIENTES */
+
+.doctor-patient-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.doctor-patient-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 4px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.doctor-patient-row strong,
+.doctor-patient-row span {
+    display: block;
+}
+
+.doctor-patient-row strong {
+    font-size: 13px;
+}
+
+.doctor-patient-row span {
+    color: #8a9aab;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* PERFIL */
+
+.doctor-profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.doctor-profile-details > div span,
+.doctor-profile-details > div strong {
+    display: block;
+}
+
+.doctor-profile-details > div span {
+    color: #91a0b0;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.doctor-profile-details > div strong {
+    color: #31465d;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.doctor-footer {
+    text-align: center;
+    padding: 20px;
+    color: #9aa8b7;
+    font-size: 11px;
+}
+
+/* CARGA Y ERRORES */
+
+.doctor-loading,
+.doctor-error {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+    padding: 25px;
+}
+
+.doctor-error button {
+    background: #087e82;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .doctor-sidebar {
+        width: 210px;
+    }
+
+    .doctor-main {
+        padding: 22px;
+    }
+
+    .doctor-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .doctor-layout {
+        flex-direction: column;
+    }
+
+    .doctor-sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .doctor-brand {
+        padding: 5px 5px 15px;
+    }
+
+    .doctor-profile-mini {
+        padding: 12px 5px;
+    }
+
+    .doctor-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 15px;
+    }
+
+    .doctor-nav-title {
+        width: 100%;
+    }
+
+    .doctor-nav-link {
+        margin: 0;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .doctor-sidebar-footer {
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+    .doctor-main {
+        padding: 17px;
+    }
+
+    .doctor-welcome {
+        padding: 23px;
+    }
+
+    .doctor-welcome h2 {
+        font-size: 22px;
+    }
+
+    .doctor-welcome-icon {
+        display: none;
+    }
+
+    .doctor-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .doctor-stat-card {
+        padding: 15px;
+    }
+
+    .doctor-stat-card strong {
+        font-size: 26px;
+    }
+
+    .doctor-content-card {
+        padding: 17px;
+    }
+
+    .doctor-profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-topbar h1 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 380px) {
+    .doctor-statistics {
+        grid-template-columns: 1fr;
+    }
+}

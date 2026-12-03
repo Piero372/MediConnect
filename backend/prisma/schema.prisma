@@ -1,0 +1,234 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ===============================
+// ENUMERACIONES
+// ===============================
+
+enum UserRole {
+  PATIENT
+  DOCTOR
+  ADMIN
+}
+
+enum SlotStatus {
+  AVAILABLE
+  BOOKED
+  BLOCKED
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  REFUNDED
+}
+
+enum NotificationChannel {
+  EMAIL
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+// ===============================
+// USUARIOS
+// ===============================
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique @db.VarChar(254)
+  passwordHash String   @db.VarChar(255)
+  firstName    String   @db.VarChar(80)
+  lastName     String   @db.VarChar(80)
+  phone        String?  @db.VarChar(25)
+  role         UserRole @default(PATIENT)
+  isActive     Boolean  @default(true)
+
+  patientProfile PatientProfile?
+  doctorProfile  DoctorProfile?
+  notifications  Notification[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([role, isActive])
+  @@map("users")
+}
+
+// ===============================
+// PERFIL DEL PACIENTE
+// ===============================
+
+model PatientProfile {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @unique @db.Uuid
+  documentType   String?   @db.VarChar(20)
+  documentNumber String?   @unique @db.VarChar(30)
+  birthDate      DateTime? @db.Date
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  appointments Appointment[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@map("patient_profiles")
+}
+
+// ===============================
+// PERFIL DEL MEDICO
+// ===============================
+
+model DoctorProfile {
+  id              String  @id @default(uuid()) @db.Uuid
+  userId          String  @unique @db.Uuid
+  licenseNumber   String  @unique @db.VarChar(50)
+  biography       String? @db.Text
+  consultationFee Decimal @default(0.00) @db.Decimal(10, 2)
+  isVerified      Boolean @default(false)
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialties       DoctorSpecialty[]
+  availabilitySlots AvailabilitySlot[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@map("doctor_profiles")
+}
+
+// ===============================
+// ESPECIALIDADES
+// ===============================
+
+model Specialty {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @unique @db.VarChar(100)
+  description String? @db.Text
+
+  doctors DoctorSpecialty[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@map("specialties")
+}
+
+// RELACION MEDICO - ESPECIALIDAD
+
+model DoctorSpecialty {
+  doctorId    String @db.Uuid
+  specialtyId String @db.Uuid
+
+  doctor    DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  specialty Specialty     @relation(fields: [specialtyId], references: [id], onDelete: Cascade)
+
+  @@id([doctorId, specialtyId])
+  @@map("doctor_specialties")
+}
+
+// ===============================
+// HORARIOS DISPONIBLES
+// ===============================
+
+model AvailabilitySlot {
+  id       String     @id @default(uuid()) @db.Uuid
+  doctorId String     @db.Uuid
+  startAt  DateTime   @db.Timestamptz(3)
+  endAt    DateTime   @db.Timestamptz(3)
+  status   SlotStatus @default(AVAILABLE)
+
+  doctor       DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  appointments Appointment[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([doctorId, startAt, endAt])
+  @@index([doctorId, status, startAt])
+  @@map("availability_slots")
+}
+
+// ===============================
+// CITAS MEDICAS
+// ===============================
+
+model Appointment {
+  id        String            @id @default(uuid()) @db.Uuid
+  patientId String            @db.Uuid
+  slotId    String            @db.Uuid
+  reason    String?           @db.VarChar(500)
+  status    AppointmentStatus @default(PENDING)
+
+  patient PatientProfile   @relation(fields: [patientId], references: [id])
+  slot    AvailabilitySlot @relation(fields: [slotId], references: [id])
+
+  payments Payment[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([patientId, status, createdAt])
+  @@index([slotId, status])
+  @@map("appointments")
+}
+
+// ===============================
+// PAGOS
+// ===============================
+
+model Payment {
+  id                String        @id @default(uuid()) @db.Uuid
+  appointmentId     String        @db.Uuid
+  amount            Decimal       @db.Decimal(10, 2)
+  currency          String        @default("PEN") @db.Char(3)
+  status            PaymentStatus @default(PENDING)
+  provider          String        @db.VarChar(50)
+  providerReference String?       @unique @db.VarChar(150)
+  paidAt            DateTime?     @db.Timestamptz(3)
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([appointmentId, status])
+  @@map("payments")
+}
+
+// ===============================
+// NOTIFICACIONES
+// ===============================
+
+model Notification {
+  id      String              @id @default(uuid()) @db.Uuid
+  userId  String              @db.Uuid
+  channel NotificationChannel @default(EMAIL)
+  subject String              @db.VarChar(180)
+  message String              @db.Text
+  status  NotificationStatus  @default(PENDING)
+  sentAt  DateTime?           @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, status, createdAt])
+  @@map("notifications")
+}
