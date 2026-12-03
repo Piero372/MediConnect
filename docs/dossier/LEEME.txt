@@ -1,15 +1,22 @@
-MEDICONNECT — DOCUMENTACIÓN FINAL
+M E D I C O N N E C T
+Sistema web de gestión y reserva de citas médicas
 
-Archivos editables:
-- MediConnect_Dossier_Tecnico_v1.1_2026-12-03.docx
-- MediConnect_PGCCC_v1.1_2026-12-03.docx
+DOCUMENTACIÓN TÉCNICA — REVISIÓN 1.2
+Entrega de software: v0.3.1
+Fecha: 03/12/2026
 
-Línea base de software publicada:
-- Repositorio: https://github.com/Piero372/MediConnect
-- Rama: main
-- Línea base inicial de código: df83c39
-- Tag de entrega v0.3.1: commit 92855ad
+DOCUMENTOS INCLUIDOS
+- MediConnect_Dossier_Tecnico_v1.2_2026-12-03.docx
+- MediConnect_PGCCC_v1.2_2026-12-03.docx
 
-La revisión documental 1.1 actualiza el dossier y el PGCCC sin modificar el código. La etiqueta v0.3.1 es una referencia histórica inmutable; la incorporación de estos dos archivos debe registrarse con un nuevo commit documental.
-No se inventan commits individuales para MED-CHG-001 a 003.
-Pendientes académicos/técnicos: firma docente, instalación independiente desde clon limpio, pruebas automatizadas, de concurrencia y rendimiento.
+REPOSITORIO DEL PROYECTO
+https://github.com/Piero372/MediConnect
+Rama principal: main
+
+CONTROL DE VERSIONES
+La etiqueta v0.3.1 identifica la línea base histórica de entrega del software.
+Commit asociado: 92855ad.
+La revisión documental 1.2 actualiza el dossier y el PGCCC sin modificar el código fuente ni alterar la etiqueta histórica.
+
+AUTOR
+Gave Arias, Antony Piero
